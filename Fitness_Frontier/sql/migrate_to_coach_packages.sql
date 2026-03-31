@@ -1,0 +1,2 @@
+-- Deprecated: everything is in fitness_frontier.sql (full drop + create + seed).
+-- Backup your data, then import: sql/fitness_frontier.sql

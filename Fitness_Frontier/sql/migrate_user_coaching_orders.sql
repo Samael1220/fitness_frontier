@@ -1,0 +1,1 @@
+-- Deprecated: use sql/fitness_frontier.sql for the current schema and seed data.
