@@ -31,7 +31,7 @@ if ($adminNav === '' && $adminNavFile !== '') {
       <a href="index.php" class="admin-nav-link<?= $adminNav === 'dashboard' ? ' is-active' : '' ?>">Overview</a>
       <a href="users.php" class="admin-nav-link<?= $adminNav === 'users' ? ' is-active' : '' ?>">Members</a>
       <a href="coaches.php" class="admin-nav-link<?= $adminNav === 'coaches' ? ' is-active' : '' ?>">Coaches</a>
-      <a href="../index.php" class="admin-nav-link admin-nav-link--muted">View site</a>
+      
       <a href="logout.php" class="admin-nav-link admin-nav-link--logout">Log out</a>
     </nav>
   </header>

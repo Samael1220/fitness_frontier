@@ -45,33 +45,53 @@ try {
 $pageTitle = 'Choose coaching package';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<main class="page-narrow" style="max-width: 520px;">
-  <h1 class="section-title" style="margin-top: 0;">Session package</h1>
-  <p style="color: var(--muted); margin-top: -0.5rem;">
-    Coach: <strong style="color: var(--orange);"><?= h($coachName) ?></strong>
-    · <a href="choose_coach.php">Change coach</a>
-  </p>
+<link rel="stylesheet" href="assets/css/styleChooseCoaching.css">
+
+<main class="coaching-layout">
+  <div class="coaching-header">
+    <h1 class="section-title coaching-title">Session package</h1>
+    <hr class="coaching-divider">
+    <p class="coaching-subtitle">
+      Coach: <strong><?= h($coachName) ?></strong>
+      <a href="choose_coach.php" class="coaching-change-link">Change coach</a>
+    </p>
+  </div>
+
   <?php if ($error !== ''): ?>
     <div class="alert alert-error"><?= h($error) ?></div>
   <?php endif; ?>
+
   <?php if ($packages === []): ?>
     <div class="alert alert-error">This coach has no session packages yet. Ask an admin to add packs (up to three per coach).</div>
   <?php else: ?>
-    <div class="form-card">
-      <form method="post" action="process_choose_coaching.php">
+    <form method="post" action="process_choose_coaching.php">
+      <div class="package-list">
         <?php foreach ($packages as $pkg): ?>
-          <label class="card" style="display: block; cursor: pointer; margin-bottom: 0.75rem;">
-            <input type="radio" name="package_id" value="<?= (int) $pkg['package_id'] ?>" required
-                   style="margin-right: 0.5rem;">
-            <strong><?= h($pkg['name']) ?></strong>
-            — <?= (int) $pkg['session_count'] ?> sessions ·
-            <span style="color: var(--orange); font-weight: 800;">₱<?= number_format((float) $pkg['price_php'], 0) ?></span>
+          <label class="package-card">
+            <span class="package-card-accent"></span>
+            <div class="package-radio-wrap">
+              <input type="radio" name="package_id" value="<?= (int) $pkg['package_id'] ?>" required class="package-radio">
+            </div>
+            <div class="package-info">
+              <span class="package-name"><?= h($pkg['name']) ?></span>
+              <span class="package-sessions">
+                <?= (int) $pkg['session_count'] ?> sessions
+                <span class="session-dot"></span>
+                Includes priority support
+              </span>
+            </div>
+            <div class="package-price-wrap">
+              <span class="package-price">
+                <span class="package-currency">₱</span><?= number_format((float) $pkg['price_php'], 0) ?>
+              </span>
+            </div>
           </label>
         <?php endforeach; ?>
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Continue to payment</button>
-      </form>
-    </div>
+      </div>
+      <button type="submit" class="btn btn-primary coaching-submit-btn">Continue to payment</button>
+    </form>
   <?php endif; ?>
-  <p class="form-hint"><a href="dashboard.php">Back to dashboard</a></p>
+
+  <p class="coaching-hint"><a href="dashboard.php">Back to dashboard</a></p>
 </main>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

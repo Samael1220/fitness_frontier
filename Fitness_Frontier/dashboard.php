@@ -160,7 +160,15 @@ $pageTitle = 'Dashboard';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <main>
-  <h1 class="section-title" style="margin-top: 0;">Hi, <?= h($fullName) ?></h1>
+  <section class="section-wrap" style="padding-top: 1rem;">
+    <div class="editorial-heading">
+      <div class="editorial-rule-row">
+        <span class="editorial-tag">Dashboard</span>
+        <span class="editorial-rule"></span>
+        <span class="editorial-ornament" aria-hidden="true">✦</span>
+      </div>
+      <h1 class="editorial-title" style="margin-top: 0;">Hi, <?= h($fullName) ?></h1>
+    </div>
 
   <?php if ($flash !== ''): ?>
     <div class="alert alert-success"><?= h($flash) ?></div>
@@ -174,7 +182,7 @@ require_once __DIR__ . '/includes/header.php';
       <h2>Payment pending</h2>
       <p class="dashboard-meta">
         Plan <strong><?= h($pending['plan_name']) ?></strong> — ₱<?= number_format((float) $pending['amount_paid'], 0) ?>.
-        <a href="resume_payment.php">Complete mock payment</a>
+        <a href="resume_payment.php">Complete payment</a>
       </p>
     </div>
   <?php endif; ?>
@@ -191,12 +199,11 @@ require_once __DIR__ . '/includes/header.php';
         · package <strong><?= h($coachingPending['package_name']) ?></strong>
         (<?= (int) $coachingPending['session_count'] ?> sessions) —
         ₱<?= number_format((float) $coachingPending['amount_paid'], 0) ?>.
-        <a href="resume_coaching_payment.php">Complete mock payment</a>
+        <a href="resume_coaching_payment.php">Complete payment</a>
       </p>
-      <form method="post" action="process_cancel_coaching.php" class="dashboard-inline-form"
-            onsubmit="return confirm('Cancel this coaching checkout? You can book again afterward.');">
+      <form id="form-cancel-pending" method="post" action="process_cancel_coaching.php" class="dashboard-inline-form">
         <input type="hidden" name="order_id" value="<?= (int) $coachingPending['order_id'] ?>">
-        <button type="submit" class="btn btn-ghost btn--danger-outline">Cancel pending coaching</button>
+        <button type="button" class="btn btn-ghost btn--danger-outline" onclick="openCancelModal('Cancel Pending Coaching?', 'Are you sure you want to cancel this coaching checkout? You can book again afterward.', 'form-cancel-pending')">Cancel pending coaching</button>
       </form>
     </div>
   <?php endif; ?>
@@ -218,9 +225,8 @@ require_once __DIR__ . '/includes/header.php';
           · Card ending <?= h($active['card_last_four']) ?>
         <?php endif; ?>
       </p>
-      <form method="post" action="process_cancel_membership.php" class="dashboard-inline-form"
-            onsubmit="return confirm('Cancel your membership? You will lose remaining access. This will be recorded in your history.');">
-        <button type="submit" class="btn btn-ghost btn--danger-outline">Cancel membership</button>
+      <form id="form-cancel-membership" method="post" action="process_cancel_membership.php" class="dashboard-inline-form">
+        <button type="button" class="btn btn-ghost btn--danger-outline" onclick="openCancelModal('Cancel Membership?', 'Are you sure you want to cancel your membership? You will lose remaining access. This will be recorded in your history.', 'form-cancel-membership')">Cancel membership</button>
       </form>
     </div>
   <?php elseif ($pending === null): ?>
@@ -236,7 +242,12 @@ require_once __DIR__ . '/includes/header.php';
   <?php endif; ?>
 
   <?php if ($coachingActiveOrders !== []): ?>
-    <h2 class="section-title">Your coaches</h2>
+    <div class="slash-divider" style="margin-top: 3rem;">
+      <div class="slash-divider-inner">
+        <span class="section-eyebrow">Active Training</span>
+        <h2 class="section-title" style="margin: 0; padding: 0;">Your coaches</h2>
+      </div>
+    </div>
     <p style="color: var(--muted); font-size: 0.95rem; margin-top: -0.5rem;">
       Sessions remaining are updated by gym staff after each visit. When your count reaches zero, this package moves to history and you can book a new coach.
     </p>
@@ -251,10 +262,9 @@ require_once __DIR__ . '/includes/header.php';
               · <?= h((string) $t['package_name']) ?> (<?= (int) $t['session_count'] ?> total)
             </p>
             <div class="trainer-action-row">
-              <form method="post" action="process_cancel_coaching.php" class="dashboard-inline-form"
-                    onsubmit="return confirm('Cancel remaining sessions with this coach? Your usage will be saved in history.');">
+              <form id="form-cancel-coach-<?= (int) $t['order_id'] ?>" method="post" action="process_cancel_coaching.php" class="dashboard-inline-form">
                 <input type="hidden" name="order_id" value="<?= (int) $t['order_id'] ?>">
-                <button type="submit" class="btn btn-ghost btn--sm btn--danger-outline">Cancel sessions</button>
+                <button type="button" class="btn btn-ghost btn--sm btn--danger-outline" onclick="openCancelModal('Cancel Remaining Sessions?', 'Are you sure you want to cancel your remaining sessions with this coach? Your usage will be saved in history.', 'form-cancel-coach-<?= (int) $t['order_id'] ?>')">Cancel sessions</button>
               </form>
             </div>
           </div>
@@ -263,7 +273,12 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   <?php endif; ?>
 
-  <h2 class="section-title">Personal coaching</h2>
+  <div class="slash-divider" style="margin-top: 3rem;">
+    <div class="slash-divider-inner">
+      <span class="section-eyebrow">Available Services</span>
+      <h2 class="section-title" style="margin: 0; padding: 0;">Personal coaching</h2>
+    </div>
+  </div>
   <div class="dashboard-banner" style="margin-bottom: 1.5rem;">
     <?php if ($coachingBlocked): ?>
       <p class="dashboard-meta" style="margin-top: 0;">
@@ -274,7 +289,7 @@ require_once __DIR__ . '/includes/header.php';
       </p>
     <?php else: ?>
       <p class="dashboard-meta" style="margin-top: 0;">
-        Choose your trainer, pick a session package, then complete the mock card checkout.
+        Choose your trainer, pick a session package, then complete the card checkout.
       </p>
       <p style="margin-top: 1rem; margin-bottom: 0;">
         <a href="choose_coach.php" class="btn btn-primary">Avail a coach</a>
@@ -282,7 +297,12 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
   </div>
 
-  <h2 class="section-title">Your membership history</h2>
+  <div class="slash-divider" style="margin-top: 4rem;">
+    <div class="slash-divider-inner">
+      <span class="section-eyebrow">Records</span>
+      <h2 class="section-title" style="margin: 0; padding: 0;">Your membership history</h2>
+    </div>
+  </div>
   <?php if ($pastPayments === []): ?>
     <p style="color: var(--muted);">No past memberships yet.</p>
   <?php else: ?>
@@ -318,7 +338,12 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   <?php endif; ?>
 
-  <h2 class="section-title">Your coaching history</h2>
+  <div class="slash-divider" style="margin-top: 4rem;">
+    <div class="slash-divider-inner">
+      <span class="section-eyebrow">Records</span>
+      <h2 class="section-title" style="margin: 0; padding: 0;">Your coaching history</h2>
+    </div>
+  </div>
   <?php if ($coachingHistory === []): ?>
     <p style="color: var(--muted);">No completed or cancelled coaching yet.</p>
   <?php else: ?>
@@ -363,5 +388,56 @@ require_once __DIR__ . '/includes/header.php';
       <?php endforeach; ?>
     </div>
   <?php endif; ?>
+  </section>
 </main>
+
+<div id="cancelModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; padding: 1rem; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+  <div class="modal-content card" style="max-width: 420px; width: 100%; text-align: center; border: 1px solid var(--border-color); background: var(--surface);">
+    <h3 id="modalTitle" style="margin-top: 0; margin-bottom: 0.5rem;">Confirm Action</h3>
+    <p id="modalDesc" style="color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem;">Are you sure?</p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+      <button type="button" class="btn btn-ghost" onclick="closeCancelModal()" style="min-width: 100px;">Back</button>
+      <button type="button" class="btn btn-primary" id="modalConfirmBtn" style="min-width: 100px; background: #dc2626; border-color: #dc2626; color: white;">Yes, Proceed</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentFormId = null;
+
+function openCancelModal(title, desc, formId) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalDesc').textContent = desc;
+    currentFormId = formId;
+    
+    const modal = document.getElementById('cancelModal');
+    modal.style.display = 'flex';
+    // Small animation effect
+    modal.style.opacity = '0';
+    setTimeout(() => {
+        modal.style.transition = 'opacity 0.2s ease-in-out';
+        modal.style.opacity = '1';
+    }, 10);
+}
+
+function closeCancelModal() {
+    const modal = document.getElementById('cancelModal');
+    modal.style.opacity = '0';
+    setTimeout(() => {
+        modal.style.display = 'none';
+        currentFormId = null;
+    }, 200);
+}
+
+document.getElementById('modalConfirmBtn').addEventListener('click', function() {
+    if (currentFormId) {
+        // Change button state to prevent double clicks
+        this.textContent = 'Processing...';
+        this.style.opacity = '0.7';
+        this.disabled = true;
+        document.getElementById(currentFormId).submit();
+    }
+});
+</script>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

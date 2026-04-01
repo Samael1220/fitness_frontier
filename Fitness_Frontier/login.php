@@ -14,9 +14,9 @@ $pageTitle = 'Login';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <main class="page-narrow">
-  <h1 class="section-title" style="margin-top: 0;">Login</h1>
+  <h1 class="section-title" style="margin-top: 30px;">Login</h1>
   <?php if ($error !== ''): ?>
-    <div class="alert alert-error"><?= h($error) ?></div>
+    <div class="alert alert-error" style="margin-top: 20px;"><?= h($error) ?></div>
   <?php endif; ?>
   <div class="form-card">
     <form method="post" action="process_login.php" autocomplete="on">
