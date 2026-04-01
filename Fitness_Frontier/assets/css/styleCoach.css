@@ -1,0 +1,163 @@
+.coach-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.coach-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.coach-header .section-title {
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+  color: var(--text);
+}
+
+.coach-divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--space-md) auto;
+  width: 100%;
+  max-width: 150px;
+}
+
+.coach-subtitle {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+}
+
+.coach-picker-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.coach-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
+}
+
+.coach-card-pick {
+  cursor: pointer;
+  position: relative;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  padding: 0;
+  overflow: hidden;
+}
+
+.coach-card-pick:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-soft);
+}
+
+.coach-radio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.coach-radio:checked + .coach-card-inner {
+  border-color: var(--orange);
+  background: var(--card-hover);
+  box-shadow: 0 0 0 2px var(--orange);
+}
+
+.coach-radio:checked + .coach-card-inner::after {
+  content: "SELECTED";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--orange);
+  color: var(--black);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  padding: var(--space-xs) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.coach-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  border-radius: inherit;
+}
+
+.coach-photo-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--border);
+}
+
+.coach-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.coach-card-pick:hover .coach-photo {
+  transform: scale(1.05);
+}
+
+.coach-name {
+  padding: var(--space-md);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.coach-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+.coach-submit-btn {
+  width: 100%;
+  max-width: 420px;
+}
+
+.coach-hint {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.coach-hint a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.coach-hint a:hover {
+  color: var(--orange-hot);
+}
+
+.alert a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.alert a:hover {
+  color: var(--orange);
+}

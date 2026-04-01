@@ -24,20 +24,28 @@ try {
 $pageTitle = 'Choose your coach';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<main style="max-width: 900px; margin: 0 auto;">
-  <h1 class="section-title" style="margin-top: 0;">Avail a coach</h1>
-  <p style="color: var(--muted); margin-top: -0.5rem;">
-    Choose your trainer. Next you will pick a session package and complete mock card payment.
-  </p>
+<link rel="stylesheet" href="assets/css/styleCoach.css">
+
+<main class="coach-layout">
+  <div class="coach-header">
+    <h1 class="section-title">Avail a coach</h1>
+    <hr class="coach-divider">
+    <p class="coach-subtitle">
+      Choose your trainer. Next you will pick a session package and complete mock card payment.
+    </p>
+  </div>
+
   <?php if ($error !== ''): ?>
     <div class="alert alert-error"><?= h($error) ?></div>
   <?php endif; ?>
+
   <?php if ($coachingGateBlocked): ?>
     <div class="alert alert-error">
       You already have coaching sessions in progress or a pending coaching payment.
       Use sessions on your <a href="dashboard.php">dashboard</a>, or cancel, before booking another coach.
     </div>
   <?php endif; ?>
+
   <?php if ($coaches === []): ?>
     <div class="alert alert-error">
       No coaches in the database. Import <code>sql/fitness_frontier.sql</code> or run <code>sql/migrate_coaches_trainers.sql</code>.
@@ -57,11 +65,15 @@ require_once __DIR__ . '/includes/header.php';
           </label>
         <?php endforeach; ?>
       </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 420px; margin: 1.25rem auto 0; display: block;">
-        Continue to packages
-      </button>
+      <div class="coach-submit-wrap">
+        <button type="submit" class="btn btn-primary coach-submit-btn">
+          Continue to packages
+        </button>
+      </div>
     </form>
   <?php endif; ?>
-  <p class="form-hint"><a href="dashboard.php">Back to dashboard</a></p>
+  
+  <p class="coach-hint"><a href="dashboard.php">Back to dashboard</a></p>
 </main>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
